@@ -1,0 +1,65 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background: #e6c98a;
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+/*  Flexbox layout (outer container) */
+/* page-wrapper dùng flex theo chiều dọc để header/content/footer sắp xếp bằng flex */
+.page-wrapper {
+    display: flex;
+    flex-direction: column; /* header trên, content chính ở giữa, footer dưới */
+    width: 960px;
+    margin: 0 auto;
+    background: #fff;
+    border: 1px solid #cfc7a7;
+    min-height: 500px; 
+}
+
+/* header và footer có kích thước cố định */
+.site-header,
+.site-footer {
+    padding: 14px 16px;
+    border-bottom: 1px solid #e6dfb8;
+    font-weight: 600;
+}
+
+/* footer có viền trên để tách rõ */
+.site-footer {
+    border-top: 3px solid #e6dfb8;
+    border-bottom: none;
+}
+
+/*  Content area: Flex row with 3 columns  */
+.content-area {
+    display: flex;
+    flex-direction: row;
+    flex: 1 1 auto;
+    border-top: 3px solid #e6dfb8;
+    border-bottom: 1px solid #e6dfb8;
+}
+
+/* Sidebar: fixed width */
+.sidebar {
+    flex: 1; /* chiếm 1 phần */
+    padding: 16px;
+    border-right: 3px solid #f0ead0;
+    border-left: 1px solid transparent;
+    font-weight: bold;
+    background-color: white; /* nhẹ cho dễ nhìn */
+}
+
+/* Main content: chiếm phần còn lại */
+.main-content {
+    flex: 3; /* chiếm 3 phần */
+    padding: 16px;
+    border-left: 1px solid #f0ead0;
+    border-right: 3px solid #f0ead0;
+}
